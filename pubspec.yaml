@@ -1,0 +1,11 @@
+name: dart_basics_finichuk
+description: Практична робота 4 - Основи мови Dart (система управління університетом, колекції, async).
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
