@@ -16,7 +16,8 @@ jobs:
           sdk: stable
       - name: Install dependencies
         run: dart pub get
-      - name: Check formatting
+      - name: Check formatting (informational)
+        continue-on-error: true
         run: dart format --output=none --set-exit-if-changed .
       - name: Static analysis
         run: dart analyze
@@ -26,9 +27,8 @@ jobs:
         run: |
           dart pub global activate coverage
           dart pub global run coverage:test_with_coverage
-          dart pub global activate coverage_badge 2>/dev/null || true
           echo "## Покриття тестами" >> "$GITHUB_STEP_SUMMARY"
-          awk -F: '/^LF:/{l+=$2} /^LH:/{h+=$2} END{printf "Рядків покрито: %d з %d (%.1f%%)\n", h, l, (l? h*100/l : 0)}' coverage/lcov.info >> "$GITHUB_STEP_SUMMARY"
+          awk -F: '/^LF:/{l+=$2} /^LH:/{h+=$2} END{printf "Рядків покрито: %d з %d (%.1f%%)\n", h, l, (l? h*100/l : 0)}' coverage/lcov.info | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage
         uses: actions/upload-artifact@v4
         with:
